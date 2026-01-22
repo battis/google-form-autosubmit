@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Google Form Auto-submit</title>
+  </head>
+  <body>
+    <p>
+      Add the search query
+      <code>?url=&lt;Google Form pre-filled link&gt;</code> to the path to this
+      page to auto-submit that pre-filled link to the form.
+    </p>
+    <form id="form" method="post"></form>
+    <script type="text/javascript">
+      const query = new URLSearchParams(window.location.search);
+      const form = document.getElementById("form");
+      const url = new URL(query.get("url"));
+      url.searchParams.forEach((value, key) => {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = key;
+        input.value = value;
+        form.appendChild(input);
+      });
+      url.pathname = url.pathname.replace(/viewform$/i, "formResponse");
+      url.search = "";
+      form.action = url;
+      form.submit();
+    </script>
+  </body>
+</html>
